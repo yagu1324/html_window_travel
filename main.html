@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anywhere Door - 여행의 시작</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <header>
+        <nav>
+            <span class="logo">어디로 떠나볼까요?</span>
+        </nav>
+    </header>
+
+    <main class="landing-container">
+        <div class="glass-box">
+            <h1>어디로 떠나볼까요?</h1>
+            <p>원하는 도시를 선택하고 문을 열어보세요.</p>
+
+            <div class="search-area">
+                <input type="text" id="city-input" list="city-options" placeholder="도시 이름을 입력하세요 (예: 파리)">
+                
+                <datalist id="city-options">
+                    <option value="프랑스 파리">낭만의 도시</option>
+                    <option value="영국 런던">신사의 나라</option>
+                    <option value="미국 뉴욕">잠들지 않는 도시</option>
+                    <option value="일본 도쿄">야경이 아름다운 곳</option>
+                    <option value="스위스 알프스">대자연의 풍경</option>
+                    <option value="하와이">휴양지의 천국</option>
+                    <option value="대한민국 서울">우리의 서울</option>
+                    <option value="이탈리아 로마">역사가 살아숨쉬는 곳</option>
+                    <option value="체코 프라하">동유럽의 보석</option>
+                    <option value="스페인 바르셀로나">열정의 도시</option>
+                </datalist>
+
+                <button onclick="goToTravel()">문 열기 🚪</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>어디로 여행을 떠나볼까요?</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

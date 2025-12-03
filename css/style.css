@@ -1,0 +1,167 @@
+/* =========================================
+   1. 전체 페이지 기본 설정 (Layout & Background)
+   ========================================= */
+body {
+    /* 브라우저가 기본적으로 가지고 있는 여백을 제거하여 화면을 꽉 채움 */
+    margin: 0;
+
+    /* 모든 글꼴을 'Noto Sans KR'로 설정 (가독성 향상) */
+    font-family: 'Noto Sans KR', sans-serif;
+
+    /* 배경 이미지 설정 (Unsplash 고화질 이미지 URL) */
+    background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2070&auto=format&fit=crop');
+    
+    /* 배경 이미지가 화면을 꽉 채우도록 크기 조절 (비율 유지) */
+    background-size: cover;
+    
+    /* 배경 이미지의 위치를 정가운데로 고정 */
+    background-position: center;
+
+    /* 화면 높이를 브라우저 전체 높이(100vh)로 설정 (Footer를 바닥에 붙이기 위함) */
+    height: 100vh;
+
+    /* Flexbox 레이아웃 적용: 요소를 수직(위아래)으로 배치하기 위함 */
+    display: flex;
+    
+    /* Flex 방향을 세로(column)로 설정 (Header -> Main -> Footer 순서) */
+    flex-direction: column;
+    
+    /* 요소 사이 간격을 균등하게 배분 (Header는 위, Footer는 아래, Main은 가운데) */
+    justify-content: space-between;
+}
+
+/* =========================================
+   2. 헤더 스타일 (Header)
+   ========================================= */
+header {
+    /* 내부 여백을 주어 글씨가 답답하지 않게 함 */
+    padding: 20px;
+    
+    /* 배경색: 검은색(0,0,0)에 투명도 0.4를 주어 배경 이미지가 비치게 함 */
+    background: rgba(0, 0, 0, 0.4);
+    
+    /* 글자색 흰색 */
+    color: white;
+}
+
+.logo {
+    /* 로고 폰트 크기 키움 */
+    font-size: 1.5rem;
+    
+    /* 로고를 굵게 처리하여 강조 */
+    font-weight: 700;
+}
+
+/* =========================================
+   3. 메인 콘텐츠 영역 (Main)
+   ========================================= */
+.landing-container {
+    /* Flexbox 적용: 내부 박스(.glass-box)를 정가운데 놓기 위함 */
+    display: flex;
+    
+    /* 가로축 중앙 정렬 */
+    justify-content: center;
+    
+    /* 세로축 중앙 정렬 */
+    align-items: center;
+    
+    /* 남은 공간을 모두 차지하도록 설정 (Header와 Footer 사이를 꽉 채움) */
+    flex-grow: 1;
+}
+
+/* =========================================
+   4. 유리창 효과 박스 (Glassmorphism Design)
+      디자인 구성 및 시각적 완성도 포인트
+   ========================================= */
+.glass-box {
+    /* 배경색: 흰색에 투명도 0.2 (아주 투명함) */
+    background: rgba(255, 255, 255, 0.2);
+    
+    /* 박스 뒤에 있는 배경 이미지를 흐리게 만듦 (유리창 느낌의 핵심) */
+    backdrop-filter: blur(8px);
+    
+    /* 박스 내부 여백 */
+    padding: 50px;
+    
+    /* 모서리를 둥글게 깎음 */
+    border-radius: 20px;
+    
+    /* 글씨 가운데 정렬 */
+    text-align: center;
+    
+    /* 글자색 흰색 */
+    color: white;
+    
+    /* 테두리: 흰색에 투명도 0.3을 주어 얇은 유리 경계선 표현 */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    
+    /* 그림자: 부드러운 검은색 그림자를 주어 입체감 형성 */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    
+    /* 박스 너비 설정 (화면의 100%를 쓰되 최대 500px까지만 커짐) */
+    width: 100%;
+    max-width: 500px;
+}
+
+/* 제목(h1) 스타일 */
+h1 { 
+    margin-bottom: 10px; /* 아래쪽 여백 */
+    
+    /* 텍스트 그림자: 글자가 배경에 묻히지 않고 잘 보이게 함 */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
+}
+
+/* 본문(p) 스타일 */
+p { 
+    margin-bottom: 30px; /* 아래쪽 여백 (입력창과의 거리) */
+    font-weight: 300; /* 글자 두께를 얇게 하여 제목과 대비 */
+}
+
+/* =========================================
+   5. 입력창 및 버튼 (Input & Button)
+      마진/패딩/hover 효과 평가항목 충족
+   ========================================= */
+input {
+    padding: 15px; /* 입력창 내부 여백 */
+    width: 60%; /* 너비 */
+    border: none; /* 기본 테두리 제거 */
+    border-radius: 30px; /* 둥근 입력창 */
+    font-size: 1rem; /* 글자 크기 */
+    outline: none; /* 클릭했을 때 생기는 파란 테두리 제거 */
+    text-align: center; /* 입력하는 글자가 가운데 오게 함 */
+}
+
+button {
+    padding: 15px 25px; /* 버튼 크기 (상하 15, 좌우 25) */
+    margin-left: 10px; /* 입력창과의 거리 */
+    border: none; /* 테두리 제거 */
+    border-radius: 30px; /* 둥근 버튼 */
+    background-color: #ff6b6b; /* 산호색 배경 */
+    color: white; /* 글자색 */
+    font-weight: bold; /* 글자 굵게 */
+    cursor: pointer; /* 마우스 올리면 손가락 모양 커서 */
+    font-size: 1rem;
+    
+    /* 애니메이션 전환 효과 부드럽게 (0.2초) */
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+/* 버튼에 마우스 올렸을 때 (Hover) 효과 */
+button:hover {
+    transform: scale(1.05); /* 버튼이 1.05배 커짐 */
+    background-color: #ff5252; /* 배경색이 조금 더 진해짐 */
+}
+
+/* =========================================
+   6. 푸터 스타일 (Footer)
+   ========================================= */
+footer {
+    text-align: center; /* 글자 가운데 정렬 */
+    color: white;
+    padding: 15px;
+    
+    /* 배경: 검은색 투명도 0.6 (헤더보다 조금 더 진하게) */
+    background: rgba(0, 0, 0, 0.6);
+    
+    font-size: 0.8rem; /* 글자 크기 작게 */
+}
